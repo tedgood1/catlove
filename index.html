@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Practical Tools — Margin Calculator &amp; Large Print Word Search</title>
+<meta name="description" content="Free instant browser tools: calculate real ecommerce profit margin and break-even ROAS, or play a printable large-print word search puzzle. No signup required.">
+<style>
+  :root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--acc:#1d4ed8;--ok:#047857;--bd:#cbd5e1}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:920px;margin:0 auto;padding:24px 16px 48px}
+  header{text-align:center;margin-bottom:24px} h1{margin:0 0 8px;font-size:28px}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
+  input{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;font-size:15px}
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+  .kpi{background:#eff6ff;border-radius:10px;padding:10px;text-align:center}
+  .kpi b{display:block;font-size:20px;color:var(--acc)} .kpi.bad b{color:#b91c1c} .kpi.good b{color:var(--ok)}
+  .btn{display:inline-block;margin-top:12px;padding:10px 16px;background:var(--acc);color:#fff;text-decoration:none;border-radius:10px;font-weight:700;font-size:14px}
+  table.ws{border-collapse:collapse;margin:10px auto;font-family:monospace;font-size:18px;font-weight:700}
+  table.ws td{width:30px;height:30px;text-align:center;border:1px solid #e2e8f0;cursor:pointer;user-select:none}
+  table.ws td.hit{background:#dbeafe;color:var(--acc)}
+  .note{font-size:12px;color:var(--mut);margin-top:8px}
+  .prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .prod{border:1px solid var(--bd);border-radius:12px;padding:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Free Practical Tools (No Signup)</h1>
+    <p class="note">Instant browser tools built for clarity. Zero tracking, zero accounts, 100% offline-ready.</p>
+  </header>
+
+  <section class="card">
+    <h2>1. Free Ecommerce Margin &amp; Break-Even Calculator</h2>
+    <div class="grid">
+      <div><label>Selling Price ($)</label><input id="price" type="number" step="0.01" value="29.99" oninput="calc()"></div>
+      <div><label>Product + Pack Cost ($)</label><input id="cost" type="number" step="0.01" value="10.50" oninput="calc()"></div>
+      <div><label>Shipping ($)</label><input id="ship" type="number" step="0.01" value="3.50" oninput="calc()"></div>
+      <div><label>Platform Fee (%)</label><input id="fee" type="number" step="0.1" value="10" oninput="calc()"></div>
+      <div><label>Ad Spend / Order ($)</label><input id="ad" type="number" step="0.01" value="5.00" oninput="calc()"></div>
+    </div>
+    <div class="res">
+      <div class="kpi good" id="kNet"><span class="note">Net Profit</span><b>$7.99</b></div>
+      <div class="kpi" id="kMar"><span class="note">Net Margin</span><b>26.6%</b></div>
+      <div class="kpi"><span class="note">Break-Even Price</span><b id="beP">$21.11</b></div>
+      <div class="kpi"><span class="note">Break-Even ROAS</span><b id="beR">2.31x</b></div>
+    </div>
+    <p class="note">Want bulk CSV comparison, 7 currencies, and print-ready SKU reports? Full tool coming soon on Gumroad (approval pending · $8.90 planned).</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Free Sample Large Print Word Search (Forward-Only)</h2>
+    <p class="note">Click letters to highlight words. Find: <b>ROSE · TULIP · DAISY · LILY · SAGE · MINT</b></p>
+    <table class="ws" id="wsGrid"></table>
+    <p class="note" style="text-align:center">Want 100 full-page US Letter printable puzzles + complete answer keys? Full 118-page PDF ready ($2.90 planned, approval pending).</p>
+  </section>
+
+  <section class="card">
+    <h2>Currently Live Digital Tools</h2>
+    <div class="prods">
+      <div class="prod">
+        <b>2027 Global Money Tracker</b>
+        <div class="note">Simple personal &amp; freelance budget/cashflow sheet · <b>$5.99</b></div>
+        <a class="btn" href="https://tedventure43.gumroad.com/l/ckhgsh" rel="noopener">View on Gumroad</a>
+      </div>
+      <div class="prod">
+        <b>EU AI Act Art. 50 Kit</b>
+        <div class="note">Transparency labeling checklist &amp; practical templates · <b>$19.00</b><br><i>Not legal advice.</i></div>
+        <a class="btn" href="https://tedventure43.gumroad.com/l/eu-ai-act-art50-kit" rel="noopener">View on Gumroad</a>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+function calc(){
+  const p = +document.getElementById('price').value || 0;
+  const c = +document.getElementById('cost').value || 0;
+  const s = +document.getElementById('ship').value || 0;
+  const f = (+document.getElementById('fee').value || 0) / 100;
+  const a = +document.getElementById('ad').value || 0;
+  const net = p - c - s - (p * f) - a;
+  const mar = p > 0 ? (net / p) * 100 : 0;
+  const denom = 1 - f;
+  const bep = denom > 0 ? (c + s + a) / denom : 0;
+  const cm = p - c - s - (p * f);
+  const ber = cm > 0 ? p / cm : 0;
+  const kn = document.getElementById('kNet');
+  kn.className = 'kpi ' + (net >= 0 ? 'good' : 'bad');
+  kn.querySelector('b').textContent = (net < 0 ? '-$' : '$') + Math.abs(net).toFixed(2);
+  document.getElementById('kMar').querySelector('b').textContent = mar.toFixed(1) + '%';
+  document.getElementById('beP').textContent = '$' + bep.toFixed(2);
+  document.getElementById('beR').textContent = ber > 0 ? ber.toFixed(2) + 'x' : 'N/A';
+}
+const rows = ["ROSEXYTULIP","QDAISYPMINT","ALILYPQSAGE","KMQZBWVRXTO","PLMNBVCXZAS","QWERTYUIOPL"];
+const tb = document.getElementById('wsGrid');
+rows.forEach(r => {
+  const tr = document.createElement('tr');
+  [...r].forEach(ch => {
+    const td = document.createElement('td');
+    td.textContent = ch;
+    td.onclick = () => td.classList.toggle('hit');
+    tr.appendChild(td);
+  });
+  tb.appendChild(tr);
+});
+calc();
+</script>
+</body>
+</html>
