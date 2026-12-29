@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tedgood1.github.io/catlove/sitemap.xml

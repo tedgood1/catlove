@@ -3,7 +3,7 @@
 Instant offline-ready browser tools hosted free via GitHub Pages (`gh-pages`).
 
 ## Branch & Artifact Separation Policy
-- **Deploy output only**: This repository holds only static GitHub Pages files (`index.html`, `README.md`). Internal reports, audit logs, and source bundles remain outside this repository.
+- **Deploy output only**: This repository holds only static GitHub Pages files (`index.html`, `README.md`, `robots.txt`, `sitemap.xml`, `samples/`). Internal reports, audit logs, and source bundles remain outside this repository.
 - **Sync rule**: Commit and verify on `main` first, then fast-forward push `main` → `gh-pages` so both branches stay aligned and rollbacks remain clean.
 
 ## Categories
