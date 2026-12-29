@@ -660,6 +660,25 @@ function ftFilter(){
     if (ftSearchHit(cards[i].textContent, q)) { cards[i].hidden = false; shown++; }
     else { cards[i].hidden = true; }
   }
+  /* Hide product sections and the tool grid when none of their cards match. */
+  var grids = document.querySelectorAll('.prods');
+  for (var g = 0; g < grids.length; g++){
+    var kids = grids[g].querySelectorAll('.prod');
+    if (kids.length === 0) continue;
+    var any = false;
+    for (var k = 0; k < kids.length; k++){ if (!kids[k].hidden){ any = true; break; } }
+    grids[g].hidden = !any;
+    var host = grids[g].parentNode;
+    while (host && host.tagName !== 'SECTION' && host !== document.body) host = host.parentNode;
+    if (host && host.tagName === 'SECTION') host.hidden = !any;
+  }
+  var wraps = document.querySelectorAll('.tools');
+  for (var w = 0; w < wraps.length; w++){
+    var tc = wraps[w].querySelectorAll('.tool');
+    var tAny = false;
+    for (var j = 0; j < tc.length; j++){ if (!tc[j].hidden){ tAny = true; break; } }
+    wraps[w].hidden = !tAny;
+  }
   if (out){
     if (q === '') out.textContent = 'Showing all ' + cards.length + ' tools & products.';
     else if (shown === 0) out.textContent = 'No matches for “' + box.value.trim() + '”. Try “pizza”, “invoice”, “quote” or “tracker”.';
