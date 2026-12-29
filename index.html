@@ -27,6 +27,18 @@
   .samp{border:1px solid var(--bd);border-radius:12px;padding:14px}
   .samp audio{width:100%;margin-top:8px;display:block}
   .samp .btn{margin-top:10px}
+  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .tool{border:1px solid var(--bd);border-radius:12px;padding:14px;background:#fff}
+  .tool h3{margin:0 0 10px;font-size:16px}
+  .tool .grid{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  .tool .res{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:12px}
+  .tool .kpi{padding:8px}
+  .tool .kpi b{font-size:16px}
+  textarea{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;font-size:15px;font-family:inherit;resize:vertical}
+  .bar{height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:12px}
+  .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+  .ft-status{margin:10px 0 0;font-weight:700}
+  .ft-status.good{color:var(--ok)} .ft-status.warn{color:#b45309} .ft-status.neutral{color:var(--mut);font-weight:400}
 </style>
 </head>
 <body>
@@ -82,6 +94,166 @@
     <p class="note">Click letters to highlight words. Find: <b>ROSE · TULIP · DAISY · LILY · SAGE · MINT</b></p>
     <table class="ws" id="wsGrid"></table>
     <p class="note" style="text-align:center">Want 100 full-page US Letter printable puzzles + complete answer keys? <a href="https://tedventure43.gumroad.com/l/large-print-word-search-100-puzzles" rel="noopener"><b>Get 100 Printable Puzzles ($2.90, 118p PDF)</b></a>.</p>
+  </section>
+
+  <section class="card" id="free-mini-tools">
+    <h2>3. 10 Free Mini Tools — Instant Calculators &amp; Checkers</h2>
+    <p class="note">Type in any numbers — every tool runs right here in your browser, works offline, and keeps zero tracking, zero cookies and zero signup.</p>
+    <div class="tools">
+
+      <div class="tool">
+        <h3>1. Pizza Dough Hydration Calculator</h3>
+        <div class="grid">
+          <div><label for="pzFlour">Flour (g)</label><input id="pzFlour" type="number" min="0" step="1" value="500" oninput="runPizza()"></div>
+          <div><label for="pzHyd">Hydration (%)</label><input id="pzHyd" type="number" min="0" step="0.1" value="65" oninput="runPizza()"></div>
+          <div><label for="pzSaltPct">Salt (%)</label><input id="pzSaltPct" type="number" min="0" step="0.1" value="2.5" oninput="runPizza()"></div>
+          <div><label for="pzYeastPct">Yeast (%)</label><input id="pzYeastPct" type="number" min="0" step="0.1" value="1" oninput="runPizza()"></div>
+        </div>
+        <div class="res">
+          <div class="kpi"><span class="note">Water (g)</span><b id="pzWater">—</b></div>
+          <div class="kpi"><span class="note">Salt (g)</span><b id="pzSalt">—</b></div>
+          <div class="kpi"><span class="note">Yeast (g)</span><b id="pzYeast">—</b></div>
+          <div class="kpi"><span class="note">Total Dough (g)</span><b id="pzTotal">—</b></div>
+        </div>
+        <p class="note">Bake often? <a href="https://tedventure43.gumroad.com/l/pizza-dough-calculator-batch-log" rel="noopener"><b>Pizza Dough Calculator &amp; Batch Log (€7.86)</b></a></p>
+      </div>
+
+      <div class="tool">
+        <h3>2. UK Trade Job Quote &amp; Margin Estimator</h3>
+        <div class="grid">
+          <div><label for="tqMat">Materials (£)</label><input id="tqMat" type="number" min="0" step="0.01" value="250" oninput="runTrade()"></div>
+          <div><label for="tqHrs">Labour Hours</label><input id="tqHrs" type="number" min="0" step="0.25" value="8" oninput="runTrade()"></div>
+          <div><label for="tqRate">Hourly Rate (£)</label><input id="tqRate" type="number" min="0" step="0.01" value="25" oninput="runTrade()"></div>
+          <div><label for="tqMarkup">Markup (%)</label><input id="tqMarkup" type="number" min="0" step="1" value="30" oninput="runTrade()"></div>
+        </div>
+        <div class="res">
+          <div class="kpi"><span class="note">Base Cost</span><b id="tqBase">—</b></div>
+          <div class="kpi"><span class="note">Quoted Price</span><b id="tqPrice">—</b></div>
+          <div class="kpi good"><span class="note">Profit (£)</span><b id="tqProfit">—</b></div>
+          <div class="kpi"><span class="note">Margin (%)</span><b id="tqMargin">—</b></div>
+        </div>
+        <p class="note">Quote more jobs without the spreadsheet: <a href="https://tedventure43.gumroad.com/l/uk-trade-quote-margin-calculator" rel="noopener"><b>UK Trade Quote &amp; Margin Calculator (£13.49)</b></a></p>
+      </div>
+
+      <div class="tool">
+        <h3>3. Invoice Late-Fee Estimator</h3>
+        <div class="grid">
+          <div><label for="inAmt">Invoice Amount ($)</label><input id="inAmt" type="number" min="0" step="0.01" value="1200" oninput="runInvoice()"></div>
+          <div><label for="inRate">Annual Rate (%)</label><input id="inRate" type="number" min="0" step="0.1" value="8" oninput="runInvoice()"></div>
+          <div><label for="inDays">Days Overdue</label><input id="inDays" type="number" min="0" step="1" value="30" oninput="runInvoice()"></div>
+        </div>
+        <div class="res">
+          <div class="kpi"><span class="note">Daily Fee</span><b id="inDaily">—</b></div>
+          <div class="kpi"><span class="note">Estimated Fee</span><b id="inFee">—</b></div>
+          <div class="kpi"><span class="note">Total Due</span><b id="inTotal">—</b></div>
+        </div>
+        <p class="note"><b>Simple estimate only — not legal or financial advice.</b> Uses a 365-day year.</p>
+        <p class="note">Track every invoice: <a href="https://tedventure43.gumroad.com/l/small-business-invoice-late-fee-tracker" rel="noopener"><b>Invoice &amp; Late-Fee Tracker ($7.90)</b></a></p>
+      </div>
+
+      <div class="tool">
+        <h3>4. Egg Cost-per-Dozen Calculator</h3>
+        <div class="grid">
+          <div><label for="egFeed">Feed Cost ($)</label><input id="egFeed" type="number" min="0" step="0.01" value="34" oninput="runEgg()"></div>
+          <div><label for="egOther">Other Costs ($)</label><input id="egOther" type="number" min="0" step="0.01" value="6" oninput="runEgg()"></div>
+          <div><label for="egEggs">Eggs Laid</label><input id="egEggs" type="number" min="0" step="1" value="240" oninput="runEgg()"></div>
+        </div>
+        <div class="res">
+          <div class="kpi"><span class="note">Cost per Egg</span><b id="egPerEgg">—</b></div>
+          <div class="kpi"><span class="note">Cost per Dozen (12 eggs)</span><b id="egPerDozen">—</b></div>
+        </div>
+        <p class="note">Raising a flock? <a href="https://tedventure43.gumroad.com/l/au-backyard-flock-egg-tracker" rel="noopener"><b>AU Backyard Flock &amp; Egg Tracker (A$12.60)</b></a></p>
+      </div>
+
+      <div class="tool">
+        <h3>5. Snow Removal Visit Margin Estimator</h3>
+        <div class="grid">
+          <div><label for="snContract">Season Contract ($)</label><input id="snContract" type="number" min="0" step="1" value="3600" oninput="runSnow()"></div>
+          <div><label for="snVisits">Expected Visits</label><input id="snVisits" type="number" min="0" step="1" value="24" oninput="runSnow()"></div>
+          <div><label for="snCost">Cost per Visit ($)</label><input id="snCost" type="number" min="0" step="0.01" value="85" oninput="runSnow()"></div>
+        </div>
+        <div class="res">
+          <div class="kpi"><span class="note">Revenue / Visit</span><b id="snRev">—</b></div>
+          <div class="kpi good"><span class="note">Profit / Visit</span><b id="snProfit">—</b></div>
+          <div class="kpi"><span class="note">Season Margin (%)</span><b id="snMargin">—</b></div>
+        </div>
+        <p class="note">Plan the whole winter: <a href="https://tedventure43.gumroad.com/l/canadian-snow-removal-quote-storm-log" rel="noopener"><b>Canadian Snow Removal Quote &amp; Storm Log (CA$23.47)</b></a></p>
+      </div>
+
+      <div class="tool">
+        <h3>6. Carousel Slide Character &amp; Reading-Time Checker</h3>
+        <label for="csText">Slide text</label>
+        <textarea id="csText" rows="3" oninput="runCarousel()" placeholder="Paste one slide's text here…">5 money leaks that quietly drain your small business every single month.</textarea>
+        <div class="res">
+          <div class="kpi"><span class="note">Characters</span><b id="csChars">—</b></div>
+          <div class="kpi"><span class="note">Words</span><b id="csWords">—</b></div>
+          <div class="kpi"><span class="note">Reading Time (~200 wpm)</span><b id="csSecs">—</b></div>
+        </div>
+        <p class="note ft-status neutral" id="csStatus">Type or paste slide text to check.</p>
+        <p class="note">Plan a full carousel: <a href="https://tedventure43.gumroad.com/l/social-carousel-layout-planner" rel="noopener"><b>Social Carousel Layout Planner ($13.49)</b></a></p>
+      </div>
+
+      <div class="tool">
+        <h3>7. Short-Form Video BPM &amp; Cut-Timing Calculator</h3>
+        <div class="grid">
+          <div><label for="bpLen">Video Length (sec)</label><input id="bpLen" type="number" min="0" step="0.1" value="30" oninput="runBpm()"></div>
+          <div><label for="bpBpm">Track BPM</label><input id="bpBpm" type="number" min="0" step="1" value="120" oninput="runBpm()"></div>
+        </div>
+        <div class="res">
+          <div class="kpi"><span class="note">Beat Interval (ms)</span><b id="bpMs">—</b></div>
+          <div class="kpi"><span class="note">Beats in Clip</span><b id="bpBeats">—</b></div>
+          <div class="kpi"><span class="note">Frames / Beat (30 fps)</span><b id="bpF30">—</b></div>
+          <div class="kpi"><span class="note">Frames / Beat (60 fps)</span><b id="bpF60">—</b></div>
+        </div>
+        <p class="note">Need clean cut sounds? <a href="https://tedventure43.gumroad.com/l/short-form-video-sfx-pack" rel="noopener"><b>Short-Form Video SFX Pack ($5.00)</b></a></p>
+      </div>
+
+      <div class="tool">
+        <h3>8. Habit Completion Rate &amp; Streak Calculator</h3>
+        <div class="grid">
+          <div><label for="hbDone">Days Completed</label><input id="hbDone" type="number" min="0" step="1" value="18" oninput="runHabit()"></div>
+          <div><label for="hbTotal">Total Days</label><input id="hbTotal" type="number" min="0" step="1" value="30" oninput="runHabit()"></div>
+          <div><label for="hbStreakIn">Current Streak (days)</label><input id="hbStreakIn" type="number" min="0" step="1" value="5" oninput="runHabit()"></div>
+        </div>
+        <div class="bar" aria-hidden="true"><i id="hbBar"></i></div>
+        <div class="res">
+          <div class="kpi"><span class="note">Completion</span><b id="hbPct">—</b></div>
+          <div class="kpi good"><span class="note">Current Streak</span><b id="hbStreakOut">—</b></div>
+        </div>
+        <p class="note ft-status neutral" id="hbStatus">Enter total days to see progress.</p>
+        <p class="note">Track a full month: <a href="https://tedventure43.gumroad.com/l/daily-habit-routine-tracker" rel="noopener"><b>Daily Habit &amp; Routine Tracker (€8.10)</b></a></p>
+      </div>
+
+      <div class="tool">
+        <h3>9. Appliance Warranty Expiry Countdown</h3>
+        <div class="grid">
+          <div><label for="wrDate">Purchase Date</label><input id="wrDate" type="date" oninput="runWarranty()" onchange="runWarranty()"></div>
+          <div><label for="wrMonths">Warranty Months</label><input id="wrMonths" type="number" min="0" step="1" value="24" oninput="runWarranty()"></div>
+        </div>
+        <div class="res">
+          <div class="kpi"><span class="note">Expiry Date</span><b id="wrExpiry">—</b></div>
+          <div class="kpi"><span class="note">Days Remaining</span><b id="wrDays">—</b></div>
+        </div>
+        <p class="note ft-status neutral" id="wrStatus">Pick a purchase date to calculate.</p>
+        <p class="note">Keep every receipt &amp; manual in one place: <a href="https://tedventure43.gumroad.com/l/geraete-pass" rel="noopener"><b>Geräte-Pass (€23.54)</b></a></p>
+      </div>
+
+      <div class="tool">
+        <h3>10. Quote Win-Rate &amp; Pipeline Calculator</h3>
+        <div class="grid">
+          <div><label for="qwSent">Quotes Sent</label><input id="qwSent" type="number" min="0" step="1" value="20" oninput="runWinRate()"></div>
+          <div><label for="qwWon">Quotes Won</label><input id="qwWon" type="number" min="0" step="1" value="6" oninput="runWinRate()"></div>
+          <div><label for="qwAvg">Avg Job Value ($)</label><input id="qwAvg" type="number" min="0" step="1" value="1500" oninput="runWinRate()"></div>
+        </div>
+        <div class="res">
+          <div class="kpi"><span class="note">Win Rate (%)</span><b id="qwRate">—</b></div>
+          <div class="kpi good"><span class="note">Won Revenue ($)</span><b id="qwRevenue">—</b></div>
+          <div class="kpi"><span class="note">Open / Lost Value ($)</span><b id="qwOpen">—</b></div>
+        </div>
+        <p class="note">Follow up every quote: <a href="https://tedventure43.gumroad.com/l/au-tradie-enquiry-quote-log" rel="noopener"><b>AU Tradie Enquiry &amp; Quote Log (A$26.10)</b></a></p>
+      </div>
+
+    </div>
   </section>
 
   <section class="card">
@@ -231,6 +403,220 @@ rows.forEach(r => {
   tb.appendChild(tr);
 });
 calc();
+</script>
+<script>
+/* 10 free mini tools — pure formulas. Every input is clamped to a finite number >= 0, so blank, zero, negative or NaN inputs never produce NaN, Infinity or -0. */
+function ftNum(v){
+  var n = typeof v === 'number' ? v : parseFloat(v);
+  if (!isFinite(n)) return 0;
+  if (n > 1e12) return 1e12;
+  if (n < -1e12) return -1e12;
+  return n;
+}
+function ftPos(v){ var n = ftNum(v); return n > 0 ? n : 0; }
+function ftFmt(n, d){
+  d = (d === undefined) ? 2 : d;
+  var x = Number(n);
+  if (!isFinite(x)) x = 0;
+  if (Math.abs(x) >= 1e12) return x.toExponential(2);
+  var s = x.toFixed(d);
+  if (/^-0(\.0+)?$/.test(s)) s = s.slice(1);
+  var neg = s.charAt(0) === '-';
+  if (neg) s = s.slice(1);
+  var parts = s.split('.');
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (neg ? '-' : '') + parts.join('.');
+}
+function ftMoney(sym, n, d){
+  var s = ftFmt(n, d === undefined ? 2 : d);
+  return s.charAt(0) === '-' ? '-' + sym + s.slice(1) : sym + s;
+}
+function ftPad(n, w){ var s = String(n); while (s.length < w) s = '0' + s; return s; }
+
+function fPizza(flour, hydration, saltPct, yeastPct){
+  var fl = ftPos(flour), hy = ftPos(hydration), sa = ftPos(saltPct), ye = ftPos(yeastPct);
+  var water = fl * hy / 100, salt = fl * sa / 100, yeast = fl * ye / 100;
+  return { water: water, salt: salt, yeast: yeast, total: fl + water + salt + yeast };
+}
+function fTrade(materials, hours, rate, markup){
+  var m = ftPos(materials), h = ftPos(hours), r = ftPos(rate), mk = ftPos(markup);
+  var base = m + h * r;
+  var price = base * (1 + mk / 100);
+  var profit = price - base;
+  return { base: base, price: price, profit: profit, margin: price > 0 ? profit / price * 100 : 0 };
+}
+function fInvoice(amount, annualRate, days){
+  var a = ftPos(amount), r = ftPos(annualRate), d = ftPos(days);
+  var daily = a * (r / 100) / 365;
+  var fee = daily * d;
+  return { daily: daily, fee: fee, total: a + fee };
+}
+function fEgg(feed, other, eggs){
+  var f = ftPos(feed), o = ftPos(other), e = ftPos(eggs);
+  var perEgg = e > 0 ? (f + o) / e : 0;
+  return { perEgg: perEgg, perDozen: perEgg * 12 };
+}
+function fSnow(contract, visits, costPerVisit){
+  var c = ftPos(contract), v = ftPos(visits), cp = ftPos(costPerVisit);
+  var rev = v > 0 ? c / v : 0;
+  var profit = v > 0 ? rev - cp : 0;
+  var margin = (c > 0 && v > 0) ? (c - cp * v) / c * 100 : 0;
+  return { revPerVisit: rev, profitPerVisit: profit, margin: margin };
+}
+function fCarousel(text){
+  var t = (text === null || text === undefined) ? '' : String(text);
+  var chars = Array.from(t).length;
+  var trimmed = t.trim();
+  var words = trimmed ? trimmed.split(/\s+/).length : 0;
+  var secs = words / 200 * 60;
+  var status, level;
+  if (!trimmed) { status = 'Type or paste slide text to check.'; level = 'neutral'; }
+  else if (chars <= 120) { status = 'Good hook length — 120 characters or fewer.'; level = 'good'; }
+  else { status = 'Too long for a hook slide — trim to 120 characters or fewer.'; level = 'warn'; }
+  return { chars: chars, words: words, secs: secs, status: status, level: level };
+}
+function fBpm(lengthSec, bpm){
+  var len = ftPos(lengthSec), b = ftPos(bpm);
+  if (b <= 0) return { beatMs: 0, beats: 0, f30: 0, f60: 0 };
+  var beatSec = 60 / b;
+  return { beatMs: beatSec * 1000, beats: len * b / 60, f30: beatSec * 30, f60: beatSec * 60 };
+}
+function fHabit(done, total, streak){
+  var d = ftPos(done), t = ftPos(total), s = ftPos(streak);
+  var raw = t > 0 ? d / t * 100 : 0;
+  var pct = Math.min(100, raw);
+  var status;
+  if (t <= 0) status = 'Enter total days to see progress.';
+  else if (raw >= 100) status = 'Perfect — every day completed!';
+  else if (raw >= 80) status = 'Almost there — keep the streak alive!';
+  else if (raw >= 50) status = 'Over halfway — good momentum.';
+  else if (raw > 0) status = 'Getting started — keep logging.';
+  else status = 'No days completed yet — start today.';
+  return { pct: pct, streak: s, status: status };
+}
+function fDaysInMonth(y, m){ return new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); }
+function fWarranty(purchaseDate, months, today){
+  var mm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(purchaseDate || '').trim());
+  if (!mm) return { ok: false };
+  var y = parseInt(mm[1], 10), m0 = parseInt(mm[2], 10), dd = parseInt(mm[3], 10);
+  if (m0 < 1 || m0 > 12 || dd < 1) return { ok: false };
+  var chk = new Date(Date.UTC(y, m0 - 1, dd));
+  if (chk.getUTCFullYear() !== y || chk.getUTCMonth() !== m0 - 1 || chk.getUTCDate() !== dd) return { ok: false };
+  var addMo = Math.floor(ftPos(months));
+  if (addMo > 1200) addMo = 1200;
+  var idx = (m0 - 1) + addMo;
+  var ty = y + Math.floor(idx / 12), tm = idx % 12;
+  var td = Math.min(dd, fDaysInMonth(ty, tm));
+  var expiryUTC = Date.UTC(ty, tm, td);
+  var now = (today instanceof Date && isFinite(today.getTime())) ? today : new Date();
+  var todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var diff = Math.round((expiryUTC - todayUTC) / 86400000);
+  return { ok: true, expiry: ty + '-' + ftPad(tm + 1, 2) + '-' + ftPad(td, 2), days: diff };
+}
+function fWinRate(sent, won, avg){
+  var s = ftPos(sent), w = ftPos(won), a = ftPos(avg);
+  var rate = s > 0 ? Math.min(100, w / s * 100) : 0;
+  return { rate: rate, wonRev: w * a, openLost: Math.max(0, s - w) * a };
+}
+
+/* DOM wiring */
+function ftVal(id){ var el = document.getElementById(id); return el ? el.value : ''; }
+function ftSet(id, text){ var el = document.getElementById(id); if (el) el.textContent = text; }
+function runPizza(){
+  var r = fPizza(ftVal('pzFlour'), ftVal('pzHyd'), ftVal('pzSaltPct'), ftVal('pzYeastPct'));
+  ftSet('pzWater', ftFmt(r.water, 1) + ' g');
+  ftSet('pzSalt', ftFmt(r.salt, 1) + ' g');
+  ftSet('pzYeast', ftFmt(r.yeast, 2) + ' g');
+  ftSet('pzTotal', ftFmt(r.total, 1) + ' g');
+}
+function runTrade(){
+  var r = fTrade(ftVal('tqMat'), ftVal('tqHrs'), ftVal('tqRate'), ftVal('tqMarkup'));
+  ftSet('tqBase', ftMoney('£', r.base));
+  ftSet('tqPrice', ftMoney('£', r.price));
+  ftSet('tqProfit', ftMoney('£', r.profit));
+  ftSet('tqMargin', ftFmt(r.margin, 1) + '%');
+}
+function runInvoice(){
+  var r = fInvoice(ftVal('inAmt'), ftVal('inRate'), ftVal('inDays'));
+  ftSet('inDaily', ftMoney('$', r.daily));
+  ftSet('inFee', ftMoney('$', r.fee));
+  ftSet('inTotal', ftMoney('$', r.total));
+}
+function runEgg(){
+  var r = fEgg(ftVal('egFeed'), ftVal('egOther'), ftVal('egEggs'));
+  ftSet('egPerEgg', ftMoney('$', r.perEgg, 3));
+  ftSet('egPerDozen', ftMoney('$', r.perDozen));
+}
+function runSnow(){
+  var r = fSnow(ftVal('snContract'), ftVal('snVisits'), ftVal('snCost'));
+  ftSet('snRev', ftMoney('$', r.revPerVisit));
+  ftSet('snProfit', ftMoney('$', r.profitPerVisit));
+  ftSet('snMargin', ftFmt(r.margin, 1) + '%');
+}
+function runCarousel(){
+  var r = fCarousel(ftVal('csText'));
+  ftSet('csChars', String(r.chars));
+  ftSet('csWords', String(r.words));
+  ftSet('csSecs', ftFmt(r.secs, 1) + ' s');
+  var st = document.getElementById('csStatus');
+  if (st) { st.textContent = r.status; st.className = 'note ft-status ' + r.level; }
+}
+function runBpm(){
+  var r = fBpm(ftVal('bpLen'), ftVal('bpBpm'));
+  ftSet('bpMs', ftFmt(r.beatMs, 1) + ' ms');
+  ftSet('bpBeats', ftFmt(r.beats, 1));
+  ftSet('bpF30', ftFmt(r.f30, 1));
+  ftSet('bpF60', ftFmt(r.f60, 1));
+}
+function runHabit(){
+  var r = fHabit(ftVal('hbDone'), ftVal('hbTotal'), ftVal('hbStreakIn'));
+  ftSet('hbPct', ftFmt(r.pct, 1) + '%');
+  var sTxt = ftFmt(r.streak, 0);
+  ftSet('hbStreakOut', sTxt + (sTxt === '1' ? ' day' : ' days'));
+  ftSet('hbStatus', r.status);
+  var st = document.getElementById('hbStatus');
+  if (st) st.className = 'note ft-status ' + (r.pct >= 100 ? 'good' : 'neutral');
+  var bar = document.getElementById('hbBar');
+  if (bar) bar.style.width = ftFmt(r.pct, 1) + '%';
+}
+function runWarranty(){
+  var r = fWarranty(ftVal('wrDate'), ftVal('wrMonths'), new Date());
+  var st = document.getElementById('wrStatus');
+  if (!r.ok) {
+    ftSet('wrExpiry', '—'); ftSet('wrDays', '—');
+    ftSet('wrStatus', 'Pick a purchase date to calculate.');
+    if (st) st.className = 'note ft-status neutral';
+    return;
+  }
+  ftSet('wrExpiry', r.expiry);
+  if (r.days > 0) {
+    ftSet('wrDays', r.days + (r.days === 1 ? ' day' : ' days'));
+    ftSet('wrStatus', 'In warranty — ' + r.days + (r.days === 1 ? ' day' : ' days') + ' remaining.');
+    if (st) st.className = 'note ft-status good';
+  } else if (r.days === 0) {
+    ftSet('wrDays', '0 days');
+    ftSet('wrStatus', 'Expires today.');
+    if (st) st.className = 'note ft-status warn';
+  } else {
+    var ago = Math.abs(r.days);
+    ftSet('wrDays', 'Expired ' + ago + (ago === 1 ? ' day' : ' days') + ' ago');
+    ftSet('wrStatus', 'Warranty expired ' + ago + (ago === 1 ? ' day' : ' days') + ' ago.');
+    if (st) st.className = 'note ft-status warn';
+  }
+}
+function runWinRate(){
+  var r = fWinRate(ftVal('qwSent'), ftVal('qwWon'), ftVal('qwAvg'));
+  ftSet('qwRate', ftFmt(r.rate, 1) + '%');
+  ftSet('qwRevenue', ftMoney('$', r.wonRev));
+  ftSet('qwOpen', ftMoney('$', r.openLost));
+}
+function ftRunAll(){ runPizza(); runTrade(); runInvoice(); runEgg(); runSnow(); runCarousel(); runBpm(); runHabit(); runWarranty(); runWinRate(); }
+(function(){
+  var d = new Date();
+  var dateEl = document.getElementById('wrDate');
+  if (dateEl && !dateEl.value) dateEl.value = d.getFullYear() + '-' + ftPad(d.getMonth() + 1, 2) + '-' + ftPad(d.getDate(), 2);
+  ftRunAll();
+})();
 </script>
 </body>
 </html>
