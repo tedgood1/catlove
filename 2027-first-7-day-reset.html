@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 First 7-Day Reset Pack — Free Offline Checklist</title>
+<meta name="description" content="A free single-file offline checklist for the first 7 days of 2027: name up to three priorities, pick three daily habits, tick a 7-day grid and watch your completion rate. Autosaves in your browser, JSON backup included. No signup, no tracking.">
+<meta name="robots" content="index,follow">
+<style>
+  :root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--acc:#1d4ed8;--ok:#047857;--bd:#cbd5e1;--soft:#ecfdf5;--warn:#b45309;--err:#b91c1c}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+  .hero{text-align:center;margin-bottom:22px}
+  .badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--ok);background:var(--soft);border:1px solid #a7f3d0;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  h1{margin:0 0 8px;font-size:30px;line-height:1.2;letter-spacing:-.01em}
+  .lede{max-width:640px;margin:0 auto;color:var(--mut);font-size:15px}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .card h2{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:19px;line-height:1.3}
+  .step{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;font-weight:800}
+  .hint{margin:0 0 12px;color:var(--mut);font-size:13px}
+  label.field{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+  input[type="text"],textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
+  input[type="text"]:focus,textarea:focus{outline:2px solid #93c5fd;outline-offset:1px;border-color:var(--acc)}
+  textarea{resize:vertical;min-height:96px;line-height:1.5}
+  .count{margin:10px 0 0;font-size:12px;color:var(--mut)}
+  .habit-grid{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+  .grid-head,.habit-row{display:grid;grid-template-columns:minmax(150px,1.5fr) repeat(7,40px) 48px;gap:6px;align-items:center}
+  .grid-head{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.02em;padding:0 2px}
+  .grid-head span{text-align:center}
+  .grid-head .col-habit{text-align:left}
+  .habit-row{padding:6px;border-radius:12px}
+  .habit-name input{padding:10px 12px;font-size:15px}
+  .day-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:2px 0}
+  .day-cell input[type="checkbox"]{width:26px;height:26px;margin:0;accent-color:#047857;cursor:pointer}
+  .day-label{display:none;font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.02em}
+  .row-count{text-align:center;font-size:13px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+  .row-count.full{color:var(--ok)}
+  .progress{margin-top:16px;padding:14px 16px;border:1px solid var(--bd);border-radius:12px;background:#f8fafc}
+  .progress-head{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700}
+  .progress-head strong{font-size:24px;color:var(--ok);font-variant-numeric:tabular-nums}
+  .bar{height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#10b981,#047857);border-radius:999px;transition:width .25s ease}
+  .progress .hint{margin:0}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+  .btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:10px;border:1px solid transparent;background:var(--acc);color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;text-align:center;line-height:1.3}
+  .btn:hover{filter:brightness(.95)}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--bd)}
+  .btn.danger{background:#fff;color:var(--err);border-color:#fca5a5}
+  .btn.danger[data-armed="true"]{background:var(--err);color:#fff;border-color:var(--err)}
+  .btn.primary{background:var(--ok)}
+  .status{font-weight:600}
+  .status.ok{color:var(--ok)} .status.warn{color:var(--warn)} .status.neutral{color:var(--mut);font-weight:400}
+  .data-msg{min-height:1.2em;margin:6px 0 0;font-size:13px;font-weight:600}
+  .data-msg.ok{color:var(--ok)} .data-msg.warn{color:var(--warn)} .data-msg.neutral{color:var(--mut);font-weight:400}
+  .cta{border:2px solid var(--ok);background:var(--soft);text-align:center}
+  .cta h2{justify-content:center}
+  .cta p{color:#134e4a;margin:0 auto 16px;max-width:560px;font-size:15px}
+  .cta .btn.primary{padding:14px 24px;font-size:15px;border-radius:999px}
+  .cta .hint{margin:14px 0 0}
+  .cta .hint a{color:var(--acc);font-weight:700}
+  .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media (max-width:640px){
+    body{overflow-x:hidden}
+    .wrap{padding:18px 12px 40px}
+    h1{font-size:24px}
+    .card{padding:16px;border-radius:14px}
+    .card h2{font-size:17px}
+    .grid-head{display:none}
+    .habit-row{grid-template-columns:repeat(7,1fr);row-gap:10px;padding:12px;border:1px solid var(--bd);background:#f8fafc}
+    .habit-name{grid-column:1 / -1}
+    .day-label{display:block}
+    .day-cell{min-height:48px;padding:4px 0}
+    .day-cell input[type="checkbox"]{width:28px;height:28px}
+    .row-count{grid-column:1 / -1;text-align:right;padding-right:2px}
+    .actions .btn{width:100%}
+    .cta .btn.primary{display:flex;width:100%}
+    input[type="text"],textarea{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <span class="badge">Free · Works offline · No signup</span>
+    <h1>2027 First 7-Day Reset Pack</h1>
+    <p class="lede">Pick up to three priorities for 2027, choose three daily habits, and tick off your first seven days. Everything saves in this browser on this device — nothing is sent anywhere.</p>
+  </header>
+
+  <section class="card" aria-labelledby="goalsTitle">
+    <h2 id="goalsTitle"><span class="step">1</span>My top priorities for 2027</h2>
+    <p class="hint">Write up to three goals. One is enough — keep each one specific and within your control.</p>
+    <label class="field" for="goal_0">Priority #1</label>
+    <input id="goal_0" type="text" maxlength="120" placeholder="e.g. Finish my first 12-week habit streak" autocomplete="off">
+    <label class="field" for="goal_1">Priority #2</label>
+    <input id="goal_1" type="text" maxlength="120" placeholder="e.g. Cook at home four nights a week" autocomplete="off">
+    <label class="field" for="goal_2">Priority #3</label>
+    <input id="goal_2" type="text" maxlength="120" placeholder="e.g. Save a fixed amount every paycheck" autocomplete="off">
+    <p class="count" id="goalCount">0 of 3 priorities filled in.</p>
+  </section>
+
+  <section class="card" aria-labelledby="habitsTitle">
+    <h2 id="habitsTitle"><span class="step">2</span>Three daily habits × the first 7 days</h2>
+    <p class="hint">Name a habit in each row, then tick the day when you did it. Your completion rate updates automatically.</p>
+    <div class="habit-grid">
+      <div class="grid-head" aria-hidden="true">
+        <span class="col-habit">Habit</span>
+        <span>Day 1</span><span>Day 2</span><span>Day 3</span><span>Day 4</span><span>Day 5</span><span>Day 6</span><span>Day 7</span>
+        <span>Done</span>
+      </div>
+
+      <div class="habit-row">
+        <div class="habit-name">
+          <label class="sr-only" for="habit_0">Habit 1</label>
+          <input id="habit_0" type="text" maxlength="80" placeholder="Habit 1 — e.g. Walk 20 minutes" autocomplete="off">
+        </div>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 1</span><span class="sr-only">Habit 1, Day 1</span><input type="checkbox" id="chk_0_0"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 2</span><span class="sr-only">Habit 1, Day 2</span><input type="checkbox" id="chk_0_1"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 3</span><span class="sr-only">Habit 1, Day 3</span><input type="checkbox" id="chk_0_2"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 4</span><span class="sr-only">Habit 1, Day 4</span><input type="checkbox" id="chk_0_3"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 5</span><span class="sr-only">Habit 1, Day 5</span><input type="checkbox" id="chk_0_4"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 6</span><span class="sr-only">Habit 1, Day 6</span><input type="checkbox" id="chk_0_5"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 7</span><span class="sr-only">Habit 1, Day 7</span><input type="checkbox" id="chk_0_6"></label>
+        <div class="row-count" id="rowcount_0">0/7</div>
+      </div>
+
+      <div class="habit-row">
+        <div class="habit-name">
+          <label class="sr-only" for="habit_1">Habit 2</label>
+          <input id="habit_1" type="text" maxlength="80" placeholder="Habit 2 — e.g. Drink 6 glasses of water" autocomplete="off">
+        </div>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 1</span><span class="sr-only">Habit 2, Day 1</span><input type="checkbox" id="chk_1_0"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 2</span><span class="sr-only">Habit 2, Day 2</span><input type="checkbox" id="chk_1_1"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 3</span><span class="sr-only">Habit 2, Day 3</span><input type="checkbox" id="chk_1_2"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 4</span><span class="sr-only">Habit 2, Day 4</span><input type="checkbox" id="chk_1_3"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 5</span><span class="sr-only">Habit 2, Day 5</span><input type="checkbox" id="chk_1_4"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 6</span><span class="sr-only">Habit 2, Day 6</span><input type="checkbox" id="chk_1_5"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 7</span><span class="sr-only">Habit 2, Day 7</span><input type="checkbox" id="chk_1_6"></label>
+        <div class="row-count" id="rowcount_1">0/7</div>
+      </div>
+
+      <div class="habit-row">
+        <div class="habit-name">
+          <label class="sr-only" for="habit_2">Habit 3</label>
+          <input id="habit_2" type="text" maxlength="80" placeholder="Habit 3 — e.g. Read 10 pages before bed" autocomplete="off">
+        </div>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 1</span><span class="sr-only">Habit 3, Day 1</span><input type="checkbox" id="chk_2_0"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 2</span><span class="sr-only">Habit 3, Day 2</span><input type="checkbox" id="chk_2_1"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 3</span><span class="sr-only">Habit 3, Day 3</span><input type="checkbox" id="chk_2_2"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 4</span><span class="sr-only">Habit 3, Day 4</span><input type="checkbox" id="chk_2_3"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 5</span><span class="sr-only">Habit 3, Day 5</span><input type="checkbox" id="chk_2_4"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 6</span><span class="sr-only">Habit 3, Day 6</span><input type="checkbox" id="chk_2_5"></label>
+        <label class="day-cell"><span class="day-label" aria-hidden="true">Day 7</span><span class="sr-only">Habit 3, Day 7</span><input type="checkbox" id="chk_2_6"></label>
+        <div class="row-count" id="rowcount_2">0/7</div>
+      </div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-head"><span>Overall completion — first 7 days</span><strong id="completionPct">0%</strong></div>
+      <div class="bar" id="completionBarWrap" role="progressbar" aria-label="Completed habit checks" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0"><i id="completionBar"></i></div>
+      <p class="hint" id="completionDetail">0 of 21 checks done · 0 of 3 habits named.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="carryTitle">
+    <h2 id="carryTitle"><span class="step">3</span>Carry-over note for the next 12 weeks</h2>
+    <p class="hint">If a week slips, do not restart from zero. Write down what to carry over, then pick it back up next week.</p>
+    <label class="sr-only" for="carryOver">Carry-over note for the next 12 weeks</label>
+    <textarea id="carryOver" rows="4" maxlength="2000" placeholder="e.g. Missed two walks this week — carry them into next Monday and keep the evening slot free."></textarea>
+    <p class="count" id="carryCount">0 characters</p>
+  </section>
+
+  <section class="card" aria-labelledby="dataTitle">
+    <h2 id="dataTitle"><span class="step">4</span>Save, back up &amp; reset</h2>
+    <p class="hint">Your entries save automatically in this browser on this device. <span id="saveStatus" class="status neutral" role="status" aria-live="polite">Not saved yet.</span></p>
+    <div class="actions">
+      <button type="button" id="exportBtn" class="btn">Download JSON backup</button>
+      <button type="button" id="importBtn" class="btn ghost">Restore from JSON backup</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button type="button" id="resetBtn" class="btn danger">Reset all data</button>
+      <button type="button" id="resetCancelBtn" class="btn ghost" hidden>Cancel</button>
+    </div>
+    <p class="hint data-msg neutral" id="dataMessage" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card cta" aria-labelledby="ctaTitle">
+    <h2 id="ctaTitle">Ready for a full 12-week heatmap?</h2>
+    <p>This free sheet covers the first 7 days. The full tracker adds 12 weeks, streaks, weekly targets and a monthly heatmap — in French and English, as a single offline HTML file.</p>
+    <a class="btn primary" href="https://tedventure43.gumroad.com/l/daily-habit-routine-tracker" target="_blank" rel="noopener noreferrer">Daily Habit &amp; Routine Tracker — €8.10</a>
+    <p class="hint">Prefer to browse first? <a href="https://tedventure43.gumroad.com" target="_blank" rel="noopener noreferrer">Visit the full store</a></p>
+  </section>
+
+  <footer class="foot">
+    <p>Works offline · Saves only in this browser · No account, no email, no tracking.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'reset2027_first7_v1';
+  var APP_ID = '2027-first-7-day-reset';
+  var SCHEMA_VERSION = 1;
+  var GOAL_COUNT = 3;
+  var HABIT_COUNT = 3;
+  var DAY_COUNT = 7;
+  var TOTAL_CHECKS = HABIT_COUNT * DAY_COUNT;
+  var GOAL_MAX_LEN = 120;
+  var HABIT_MAX_LEN = 80;
+  var CARRY_MAX_LEN = 2000;
+  var RESET_ARM_MS = 5000;
+
+  var resetArmed = false;
+  var resetTimer = null;
+
+  function byId(id) { return document.getElementById(id); }
+
+  function clampStr(value, max) {
+    var s = (value === null || value === undefined) ? '' : String(value);
+    return s.length > max ? s.slice(0, max) : s;
+  }
+
+  function blankChecks() {
+    var rows = [];
+    for (var h = 0; h < HABIT_COUNT; h++) {
+      var row = [];
+      for (var d = 0; d < DAY_COUNT; d++) row.push(false);
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  function blankState() {
+    return {
+      app: APP_ID,
+      version: SCHEMA_VERSION,
+      goals: ['', '', ''],
+      habits: ['', '', ''],
+      checks: blankChecks(),
+      carryOver: '',
+      updatedAt: ''
+    };
+  }
+
+  var state = blankState();
+
+  function copyState() {
+    return {
+      app: state.app,
+      version: state.version,
+      goals: state.goals.slice(),
+      habits: state.habits.slice(),
+      checks: state.checks.map(function (r) { return r.slice(); }),
+      carryOver: state.carryOver,
+      updatedAt: state.updatedAt
+    };
+  }
+
+  function isNonEmpty(s) { return typeof s === 'string' && s.trim().length > 0; }
+
+  function namedGoals() {
+    var n = 0;
+    for (var i = 0; i < GOAL_COUNT; i++) if (isNonEmpty(state.goals[i])) n++;
+    return n;
+  }
+
+  function namedHabits() {
+    var n = 0;
+    for (var i = 0; i < HABIT_COUNT; i++) if (isNonEmpty(state.habits[i])) n++;
+    return n;
+  }
+
+  function computeCompletion(checks) {
+    var perHabit = [], perDay = [], done = 0;
+    var d, h;
+    for (d = 0; d < DAY_COUNT; d++) perDay.push(0);
+    for (h = 0; h < HABIT_COUNT; h++) {
+      var rowDone = 0;
+      for (d = 0; d < DAY_COUNT; d++) {
+        var cell = !!(checks && checks[h] && checks[h][d] === true);
+        if (cell) { rowDone++; perDay[d]++; done++; }
+      }
+      perHabit.push(rowDone);
+    }
+    return {
+      done: done,
+      total: TOTAL_CHECKS,
+      pct: Math.round((done / TOTAL_CHECKS) * 100),
+      perHabit: perHabit,
+      perDay: perDay
+    };
+  }
+
+  function parseBackup(text) {
+    if (typeof text !== 'string' || text.trim() === '') {
+      return { ok: false, error: 'That file is empty.' };
+    }
+    var data;
+    try { data = JSON.parse(text); } catch (e) {
+      return { ok: false, error: 'That file is not valid JSON.' };
+    }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      return { ok: false, error: 'Backup must be a JSON object.' };
+    }
+    if (data.app !== APP_ID) {
+      return { ok: false, error: 'This is not a 2027 First 7-Day Reset Pack backup.' };
+    }
+    if (data.version !== SCHEMA_VERSION) {
+      return { ok: false, error: 'Unsupported backup version.' };
+    }
+    if (!Array.isArray(data.goals) || data.goals.length > GOAL_COUNT) {
+      return { ok: false, error: 'Backup goals must be a list of up to 3 items.' };
+    }
+    if (!Array.isArray(data.habits) || data.habits.length > HABIT_COUNT) {
+      return { ok: false, error: 'Backup habits must be a list of up to 3 items.' };
+    }
+    if (!Array.isArray(data.checks) || data.checks.length > HABIT_COUNT) {
+      return { ok: false, error: 'Backup checks must be 3 rows of 7 days.' };
+    }
+    if (data.carryOver !== undefined && typeof data.carryOver !== 'string') {
+      return { ok: false, error: 'Backup carry-over note must be text.' };
+    }
+    var i, j;
+    var goals = ['', '', ''];
+    for (i = 0; i < data.goals.length; i++) {
+      if (typeof data.goals[i] !== 'string') return { ok: false, error: 'Backup goals must be text.' };
+      goals[i] = clampStr(data.goals[i], GOAL_MAX_LEN);
+    }
+    var habits = ['', '', ''];
+    for (i = 0; i < data.habits.length; i++) {
+      if (typeof data.habits[i] !== 'string') return { ok: false, error: 'Backup habits must be text.' };
+      habits[i] = clampStr(data.habits[i], HABIT_MAX_LEN);
+    }
+    var checks = blankChecks();
+    for (i = 0; i < data.checks.length; i++) {
+      var row = data.checks[i];
+      if (!Array.isArray(row) || row.length > DAY_COUNT) return { ok: false, error: 'Each habit row must have up to 7 day marks.' };
+      for (j = 0; j < row.length; j++) {
+        if (typeof row[j] !== 'boolean') return { ok: false, error: 'Day marks must be true or false.' };
+        checks[i][j] = row[j];
+      }
+    }
+    return {
+      ok: true,
+      state: {
+        app: APP_ID,
+        version: SCHEMA_VERSION,
+        goals: goals,
+        habits: habits,
+        checks: checks,
+        carryOver: clampStr(data.carryOver === undefined ? '' : data.carryOver, CARRY_MAX_LEN),
+        updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : ''
+      }
+    };
+  }
+
+  function setSaveStatus(text, kind) {
+    var el = byId('saveStatus');
+    if (el) { el.textContent = text; el.className = 'status ' + (kind || 'neutral'); }
+  }
+
+  function setDataMessage(text, kind) {
+    var el = byId('dataMessage');
+    if (el) { el.textContent = text; el.className = 'hint data-msg ' + (kind || 'neutral'); }
+  }
+
+  function storageProbe() {
+    try {
+      var k = STORAGE_KEY + '_probe';
+      window.localStorage.setItem(k, '1');
+      window.localStorage.removeItem(k);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function save() {
+    state.updatedAt = new Date().toISOString();
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      setSaveStatus('Saved on this device.', 'ok');
+      return true;
+    } catch (e) {
+      setSaveStatus('Could not save on this device (storage is blocked or full). Use “Download JSON backup” to keep a copy.', 'warn');
+      return false;
+    }
+  }
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      var res = parseBackup(raw);
+      if (!res.ok) return false;
+      state = res.state;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function updateGoalCount() {
+    var el = byId('goalCount');
+    if (el) el.textContent = namedGoals() + ' of 3 priorities filled in.';
+  }
+
+  function updateCarryCount() {
+    var el = byId('carryCount');
+    if (el) el.textContent = state.carryOver.length + ' characters';
+  }
+
+  function renderCompletion() {
+    var c = computeCompletion(state.checks);
+    var pctEl = byId('completionPct'); if (pctEl) pctEl.textContent = c.pct + '%';
+    var barEl = byId('completionBar'); if (barEl) barEl.style.width = c.pct + '%';
+    var barWrap = byId('completionBarWrap'); if (barWrap) barWrap.setAttribute('aria-valuenow', String(c.done));
+    var detEl = byId('completionDetail');
+    if (detEl) {
+      var line = c.done + ' of ' + c.total + ' checks done · ' + namedHabits() + ' of 3 habits named.';
+      if (c.done === c.total) line += ' First 7 days complete — carry the habit into week 2.';
+      detEl.textContent = line;
+    }
+    for (var h = 0; h < HABIT_COUNT; h++) {
+      var rc = byId('rowcount_' + h);
+      if (rc) {
+        rc.textContent = c.perHabit[h] + '/7';
+        rc.className = 'row-count' + (c.perHabit[h] === DAY_COUNT ? ' full' : '');
+      }
+    }
+  }
+
+  function renderAll() {
+    var i;
+    for (i = 0; i < GOAL_COUNT; i++) { var g = byId('goal_' + i); if (g) g.value = state.goals[i]; }
+    for (i = 0; i < HABIT_COUNT; i++) { var h = byId('habit_' + i); if (h) h.value = state.habits[i]; }
+    for (var r = 0; r < HABIT_COUNT; r++) {
+      for (var d = 0; d < DAY_COUNT; d++) {
+        var cb = byId('chk_' + r + '_' + d);
+        if (cb) cb.checked = state.checks[r][d] === true;
+      }
+    }
+    var tc = byId('carryOver'); if (tc) tc.value = state.carryOver;
+    updateGoalCount();
+    updateCarryCount();
+    renderCompletion();
+  }
+
+  function exportBackup() {
+    var json = JSON.stringify(state, null, 2);
+    var filename = '2027-first-7-day-reset-backup.json';
+    try {
+      var blob = new Blob([json], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
+      setDataMessage('Backup downloaded: ' + filename, 'ok');
+    } catch (e) {
+      setDataMessage('Download is not available here. Copy this backup text instead: ' + json, 'warn');
+    }
+    return json;
+  }
+
+  function applyBackupText(text) {
+    var res = parseBackup(text);
+    if (!res.ok) {
+      setDataMessage('Restore failed: ' + res.error, 'warn');
+      return false;
+    }
+    state = res.state;
+    renderAll();
+    save();
+    setDataMessage('Backup restored. Your goals, habits, ticks and carry-over note were replaced with the backup.', 'ok');
+    return true;
+  }
+
+  function handleImportChange(ev) {
+    var input = (ev && ev.target) ? ev.target : byId('importFile');
+    var file = input && input.files && input.files[0];
+    if (!file) return;
+    try {
+      var reader = new FileReader();
+      reader.onload = function () {
+        applyBackupText(String(reader.result === null || reader.result === undefined ? '' : reader.result));
+      };
+      reader.onerror = function () { setDataMessage('Could not read that file. Please try again.', 'warn'); };
+      reader.readAsText(file);
+    } catch (e) {
+      setDataMessage('Could not read that file. Please try again.', 'warn');
+    }
+    try { input.value = ''; } catch (e2) {}
+  }
+
+  function armResetUi() {
+    var btn = byId('resetBtn');
+    var cancel = byId('resetCancelBtn');
+    if (btn) { btn.textContent = 'Click again to confirm reset'; btn.setAttribute('data-armed', 'true'); }
+    if (cancel) cancel.hidden = false;
+  }
+
+  function disarmResetUi() {
+    var btn = byId('resetBtn');
+    var cancel = byId('resetCancelBtn');
+    if (btn) { btn.textContent = 'Reset all data'; btn.removeAttribute('data-armed'); }
+    if (cancel) cancel.hidden = true;
+  }
+
+  function requestReset() {
+    if (!resetArmed) {
+      resetArmed = true;
+      armResetUi();
+      setDataMessage('This clears all 3 goals, 3 habits, 21 ticks and the carry-over note. Press the red button again to confirm, or Cancel to keep your data.', 'neutral');
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () {
+        resetTimer = null;
+        if (resetArmed) {
+          resetArmed = false;
+          disarmResetUi();
+          setDataMessage('Reset was not confirmed, so your data is unchanged.', 'neutral');
+        }
+      }, RESET_ARM_MS);
+      return 'armed';
+    }
+    return confirmReset();
+  }
+
+  function confirmReset() {
+    resetArmed = false;
+    if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+    disarmResetUi();
+    state = blankState();
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    renderAll();
+    setSaveStatus('All data cleared from this device.', 'neutral');
+    setDataMessage('All data cleared. Start fresh whenever you are ready.', 'ok');
+    return 'reset';
+  }
+
+  function cancelReset() {
+    if (!resetArmed) return 'idle';
+    resetArmed = false;
+    if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+    disarmResetUi();
+    setDataMessage('Reset cancelled — your data is unchanged.', 'neutral');
+    return 'cancelled';
+  }
+
+  function bindEvents() {
+    var i, d;
+    for (i = 0; i < GOAL_COUNT; i++) {
+      (function (idx) {
+        var el = byId('goal_' + idx);
+        if (!el) return;
+        el.addEventListener('input', function () {
+          state.goals[idx] = clampStr(el.value, GOAL_MAX_LEN);
+          updateGoalCount();
+          save();
+        });
+      })(i);
+    }
+    for (i = 0; i < HABIT_COUNT; i++) {
+      (function (idx) {
+        var el = byId('habit_' + idx);
+        if (!el) return;
+        el.addEventListener('input', function () {
+          state.habits[idx] = clampStr(el.value, HABIT_MAX_LEN);
+          renderCompletion();
+          save();
+        });
+      })(i);
+    }
+    for (i = 0; i < HABIT_COUNT; i++) {
+      for (d = 0; d < DAY_COUNT; d++) {
+        (function (h, day) {
+          var cb = byId('chk_' + h + '_' + day);
+          if (!cb) return;
+          cb.addEventListener('change', function () {
+            state.checks[h][day] = cb.checked === true;
+            renderCompletion();
+            save();
+          });
+        })(i, d);
+      }
+    }
+    var carry = byId('carryOver');
+    if (carry) carry.addEventListener('input', function () {
+      state.carryOver = clampStr(carry.value, CARRY_MAX_LEN);
+      updateCarryCount();
+      save();
+    });
+    var exportBtn = byId('exportBtn');
+    if (exportBtn) exportBtn.addEventListener('click', function () { exportBackup(); });
+    var importBtn = byId('importBtn');
+    if (importBtn) importBtn.addEventListener('click', function () { var f = byId('importFile'); if (f) f.click(); });
+    var importFile = byId('importFile');
+    if (importFile) importFile.addEventListener('change', handleImportChange);
+    var resetBtn = byId('resetBtn');
+    if (resetBtn) resetBtn.addEventListener('click', function () { requestReset(); });
+    var cancelBtn = byId('resetCancelBtn');
+    if (cancelBtn) cancelBtn.addEventListener('click', function () { cancelReset(); });
+  }
+
+  function init() {
+    var loaded = load();
+    bindEvents();
+    renderAll();
+    if (!storageProbe()) {
+      setSaveStatus('Saving is blocked in this browser, so entries last only until this tab closes. Use “Download JSON backup” to keep a copy.', 'warn');
+    } else if (loaded) {
+      setSaveStatus('Loaded your saved entries from this device.', 'ok');
+    } else {
+      setSaveStatus('Autosave is on — entries stay in this browser on this device.', 'neutral');
+    }
+  }
+
+  window.ResetPack = {
+    STORAGE_KEY: STORAGE_KEY,
+    APP_ID: APP_ID,
+    SCHEMA_VERSION: SCHEMA_VERSION,
+    getState: copyState,
+    computeCompletion: computeCompletion,
+    parseBackup: parseBackup,
+    exportBackup: exportBackup,
+    applyBackupText: applyBackupText,
+    handleImportChange: handleImportChange,
+    requestReset: requestReset,
+    confirmReset: confirmReset,
+    cancelReset: cancelReset,
+    save: save,
+    init: init
+  };
+
+  init();
+})();
+</script>
+</body>
+</html>
