@@ -99,6 +99,16 @@
   .g-more .btn{margin-top:0}
   @media (max-width:760px){.g-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
   @media (max-width:520px){.g-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g-item{padding:5px;border-radius:12px}.g-tabs{gap:6px}.g-tab{padding:9px 12px;font-size:13px}}
+  /* real cat photo gallery */
+  .p-credit{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:10px 0 0;font-size:13px;font-weight:700;color:#3730a3}
+  .p-credit-dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;flex:0 0 auto}
+  .p-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px;align-items:stretch}
+  .p-item{margin:0;padding:8px;border:1px solid #d7dfec;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05);display:flex;flex-direction:column}
+  .p-item img{display:block;width:100%;max-width:100%;height:auto;border-radius:10px;background:#e2e8f0}
+  .p-cap{margin:8px 2px 0;font-size:13px;line-height:1.4;color:#334155}
+  .p-cap b{display:block;color:var(--ink);font-size:13.5px}
+  @media (max-width:760px){.p-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+  @media (max-width:520px){.p-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.p-item{padding:5px;border-radius:12px}.p-cap{margin:6px 2px 0;font-size:12px}.p-cap b{font-size:12.5px}}
   /* Print: clean full-page sheet — A4 / US Letter friendly */
   @media print{
     @page{size:auto;margin:12mm}
@@ -534,6 +544,19 @@
       <div class="g-more">
         <p><b>Want more free cat fun?</b>Explore the rest of the Catlove Hub — free practical tools, printable cat sheets, and the 36-sound SFX pack.</p>
         <a class="btn" href="index.html">Explore Free Tools &amp; 36 SFX Pack →</a>
+      </div>
+    </section>
+
+    <section class="card gallery" id="real-cat-gallery">
+      <h2>4. Mangi &amp; Mungi — Real Photo Gallery (5 Photos)</h2>
+      <p class="note">Five real snapshots of our two cats at home — no filters, just pure cat. Resized into light web copies so the page stays fast on a phone.</p>
+      <p class="p-credit"><span class="p-credit-dot" aria-hidden="true"></span>Real photos from home · camera &amp; GPS metadata removed</p>
+      <div class="p-grid">
+        <figure class="p-item"><img src="media/cat-photos/mangi-cat-tower.jpg" alt="Mangi, a brown tabby cat, standing on top of a wooden cat tower by a sunny window and looking straight at the camera" width="720" height="960" loading="lazy" decoding="async"><figcaption class="p-cap"><b>Mangi</b>Ruler of the cat tower.</figcaption></figure>
+        <figure class="p-item"><img src="media/cat-photos/mungi-mangi-couch.jpg" alt="Mungi, a black cat, lying on a grey couch in the foreground while Mangi, a tabby cat, rests behind" width="960" height="540" loading="lazy" decoding="async"><figcaption class="p-cap"><b>Mungi &amp; Mangi</b>Couch buddies — Mungi in front, Mangi in back.</figcaption></figure>
+        <figure class="p-item"><img src="media/cat-photos/mungi-floor-sprawl.jpg" alt="Mungi, a black cat, stretched flat on a wooden floor and looking up at the camera" width="540" height="960" loading="lazy" decoding="async"><figcaption class="p-cap"><b>Mungi</b>Melting on the floor in full stretch mode.</figcaption></figure>
+        <figure class="p-item"><img src="media/cat-photos/mangi-cozy-nap.jpg" alt="Mangi, a tabby cat, stretched out long and fast asleep on a dark cushion" width="540" height="960" loading="lazy" decoding="async"><figcaption class="p-cap"><b>Mangi</b>Stretched out and fast asleep.</figcaption></figure>
+        <figure class="p-item"><img src="media/cat-photos/mangi-paw-wave.jpg" alt="Mangi, a tabby cat, lying on a grey cushion with one paw raised high in the air" width="540" height="960" loading="lazy" decoding="async"><figcaption class="p-cap"><b>Mangi</b>Waving hello with one big paw.</figcaption></figure>
       </div>
     </section>
   </main>
